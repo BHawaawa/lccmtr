@@ -1,0 +1,20 @@
+{
+  "item.lccmtr.yunbei_link_wand": "Signal Link Wand",
+  "message.lccmtr.link.missing": "Requires Yunbei Urban Construction and MTR 4.0.5",
+  "message.lccmtr.link.bind": "Shift-right-click a Yunbei traffic light first",
+  "message.lccmtr.link.not_grouped": "Connect this traffic light into a Yunbei phase group first",
+  "message.lccmtr.link.bound": "Light bound. Right-click two connected rail nodes.",
+  "message.lccmtr.link.node": "Right-click an MTR rail node",
+  "message.lccmtr.link.invalid": "Traffic light missing or unloaded",
+  "message.lccmtr.link.first": "First node selected. Right-click a directly connected node.",
+  "message.lccmtr.link.disconnected": "No direct rail found. Select both nodes again.",
+  "message.lccmtr.link.removed": "This light no longer controls the section",
+  "message.lccmtr.link.added": "Section linked. Stop before red; proceed on green.",
+  "key.categories.lccmtr.mtr": "LCCMTR",
+  "key.lccmtr.driving_graph": "Toggle speed and traction graph",
+  "key.lccmtr.mtr_shunt": "Open driver control panel",
+  "key.lccmtr.shunt_confirm": "Confirm the route ahead",
+  "key.lccmtr.shunt_next_route": "Cycle the route ahead",
+  "key.lccmtr.shunt_reverse": "Reverse shunting direction",
+  "key.lccmtr.driver_panel": "Driver control panel"
+}

@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "package": "cn.lccmtr.client.mixin",
+  "refmap": "client-lccmtr-refmap.json",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "DriverInputMixin",
+    "ShuntScrollMixin",
+    "MtrDrivingGuiRendererMixin",
+    "MtrCouplerMixin",
+    "MtrBrushMixin",
+    "MtrModelTrainBaseMixin",
+    "YunbeiTimingScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

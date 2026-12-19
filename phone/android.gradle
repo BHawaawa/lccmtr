@@ -1,0 +1,85 @@
+// Standalone Android companion: no Android plugin or Android classes on the Fabric classpath.
+def sdk = file(findProperty('androidSdk') ?: System.getenv('ANDROID_HOME') ?: '.gradle/android-sdk')
+def platform = new File(sdk, 'platforms/android-35/android.jar')
+def tools = new File(sdk, 'build-tools/35.0.1')
+def win = System.getProperty('os.name').startsWith('Windows')
+def exe = win ? '.exe' : ''
+def jdk = new File(System.getProperty('java.home'), 'bin')
+def work = file('build/phone')
+def apk = file("build/libs/lccmtr-cab-${version}.apk")
+def assets = file('src/main/resources/assets/lccmtr')
+def link = file('src/client/java/cn/lccmtr/client/phone/CabLink.java')
+def key = file('.gradle/phone-signing.p12')
+def code = version.toString().split('\\.').collect { it.toInteger() }
+def buildNumber = code[0] * 10000000 + code[1] * 10000 + code[2]
+
+tasks.register('compilePhone', JavaCompile) {
+    source fileTree('phone/src') { include '**/*.java' }, link
+    classpath = files(platform)
+    destinationDirectory = file("$work/classes")
+    doFirst {
+        if (!platform.isFile() || !tools.isDirectory()) throw new GradleException('Install Android SDK platform 35 + build-tools 35.0.1; set -PandroidSdk=<path>')
+    }
+}
+
+tasks.register('phoneAssets', Sync) {
+    into "$work/assets"
+    from 'phone/assets'
+    from("$assets/textures/gui") { include 'mtr_signal_hud_*.png', 'mtr_drive_hud_base.png' }
+    from("$assets/font") { include 'misans_*.ttf' }
+    from 'THIRD_PARTY_NOTICES.md', 'LICENSE'
+}
+
+tasks.register('phoneApk') {
+    dependsOn 'compilePhone', 'phoneAssets'
+    inputs.files fileTree('phone/src'), link, file('phone/AndroidManifest.xml'), file("$assets/icon.png"), fileTree("$work/assets"), file('phone/android.gradle')
+    inputs.property 'version', project.version
+    outputs.file apk
+    outputs.upToDateWhen { key.exists() }
+    doLast {
+        def runTool = { Object... args -> project.exec { commandLine args.toList() } }
+        def aapt = new File(tools, 'aapt2' + exe)
+        def javaBin = new File(jdk, 'java' + exe)
+        def signer = new File(tools, 'lib/apksigner.jar')
+        def resources = file("$work/res")
+        copy { from "$assets/icon.png"; into "$resources/drawable" }
+        runTool(aapt, 'compile', '--dir', resources, '-o', "$work/res.zip")
+        runTool(aapt, 'link', '-I', platform, '--manifest', file('phone/AndroidManifest.xml'), '--min-sdk-version', '26',
+                '--target-sdk-version', '35', '--version-code', buildNumber, '--version-name', project.version,
+                '-A', "$work/assets", '-o', "$work/base.apk", "$work/res.zip")
+        ant.jar(destfile: "$work/cab.jar", basedir: "$work/classes")
+        runTool(javaBin, '-cp', "$tools/lib/d8.jar", 'com.android.tools.r8.D8', '--release', '--lib', platform,
+                '--min-api', '26', '--output', "$work/dex.zip", "$work/cab.jar")
+        ant.zip(destfile: "$work/unsigned.apk", compress: false) {
+            zipfileset(src: "$work/base.apk")
+            zipfileset(src: "$work/dex.zip", includes: 'classes*.dex')
+        }
+        runTool("$tools/zipalign$exe", '-f', '4', "$work/unsigned.apk", "$work/aligned.apk")
+        // Local development signing identity. Keep it outside build/ so clean builds remain upgradable.
+        if (!key.exists()) runTool(new File(jdk, 'keytool' + exe), '-genkeypair', '-keystore', key, '-alias', 'cab',
+                '-storepass', 'android', '-keyalg', 'RSA', '-keysize', '3072', '-validity', '10000', '-dname', 'CN=LCCMTR Local Cab')
+        apk.parentFile.mkdirs()
+        runTool(javaBin, '-jar', signer, 'sign', '--ks', key, '--ks-pass', 'pass:android', '--v4-signing-enabled', 'false', '--out', apk, "$work/aligned.apk")
+        runTool(javaBin, '-jar', signer, 'verify', '--verbose', apk)
+        runTool(aapt, 'dump', 'badging', apk)
+    }
+}
+
+// A mod-only checkout does not need an Android SDK.
+if (platform.isFile() && tools.isDirectory() || project.hasProperty('androidSdk')) {
+    tasks.named('build') { dependsOn 'phoneApk' }
+    tasks.named('releaseZip') { dependsOn 'phoneApk'; from(apk) { into 'android' } }
+}
+
+// No game, Android device or SDK required for loopback protocol tests.
+def cabTests = tasks.register('compileCabTest', JavaCompile) {
+    source fileTree('src/client/java/cn/lccmtr/client/phone') { include '*.java' }, file('phone/test/CabLinkTest.java')
+    classpath = files()
+    destinationDirectory = file("$work/test-classes")
+}
+tasks.register('testCabLink', JavaExec) {
+    dependsOn cabTests
+    classpath = files(cabTests.flatMap { it.destinationDirectory })
+    mainClass = 'cn.lccmtr.client.phone.CabLinkTest'
+}
+tasks.named('check') { dependsOn 'testCabLink' }

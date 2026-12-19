@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 · MTR 调度台</title>
+  <link rel="stylesheet" href="/map.css">
+  <script defer src="/auth.js"></script>
+</head>
+<body class="auth-page" data-page="login">
+  <header><h1>MTR <span>调度台</span></h1></header>
+  <main class="auth-content">
+    <h2>登录</h2>
+    <form id="login" method="post">
+  <label>账号 <input name="username" autocomplete="username" required autofocus></label>
+  <label>密码 <input name="password" type="password" autocomplete="current-password" required></label>
+  <button type="submit">登录</button>
+</form>
+    <output id="auth-status" aria-live="polite"></output>
+  </main>
+</body>
+</html>

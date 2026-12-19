@@ -1,0 +1,241 @@
+plugins {
+    id 'fabric-loom' version '1.10.5'
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mixin {
+        // Keep the bundled refmap names independent of archivesName. Loom prefixes the client one with client-.
+        defaultRefmapName = 'lccmtr-refmap.json'
+    }
+
+    mods {
+        lccmtr {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+// Compile editable simulation classes together with LCCMTR. The rest of MTR, including
+// the Minecraft-facing code, comes from the pinned Fabric 1.20.1 intermediary release.
+def mtr = file(findProperty('mtrJar') ?: 'build/mtr-reference/verified.jar')
+if (!mtr.isFile()) throw new GradleException("Provide MTR 4.0.5 at ${mtr} or set -PmtrJar=<path>")
+def mtrDigest = java.security.MessageDigest.getInstance('SHA-256')
+mtr.withInputStream { input ->
+    new java.security.DigestInputStream(input, mtrDigest).transferTo(OutputStream.nullOutputStream())
+}
+if (mtrDigest.digest().encodeHex().toString() != '68309633128fc5a70aff5cd467496ad64ec7d60dadfcdb1221f059cffed630c3') {
+    throw new GradleException("Expected the official MTR-fabric-4.0.5+1.20.1.jar, checksum mismatch: ${mtr}")
+}
+
+sourceSets.main.java.srcDir 'src/mtr/java'
+// Only mapping-independent simulation classes belong here. They are already valid in
+// intermediary, so keep a single copy inside the real mtr module, never in both jars.
+def mtrCore = tasks.register('mtrCoreJar', Zip) {
+    archiveFileName = 'lccmtr-core-4.0.5.jar'
+    destinationDirectory = layout.buildDirectory.dir('mtr-core')
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    def classes = sourceSets.main.output.classesDirs
+    from(classes) { include 'org/mtr/core/**' }
+    from(zipTree(mtr)) {
+        // Replace the entire class family, including compiler-generated inner classes.
+        exclude { entry ->
+            if (!entry.path.startsWith('org/mtr/core/') || !entry.path.endsWith('.class')) return false
+            def owner = entry.path.replaceFirst(/\$.*\.class$/, '.class')
+            classes.any { new File(it, owner).isFile() }
+        }
+    }
+}
+tasks.named('jar') { exclude 'org/mtr/core/**' }
+tasks.named('remapJar') {
+    nestedJars.from(mtrCore)
+    doLast {
+        // A plain jar on the development classpath is not a substitute for a Fabric nested mod.
+        def core = mtrCore.get().archiveFile.get().asFile
+        def path = "META-INF/jars/${core.name}"
+        new java.util.zip.ZipFile(archiveFile.get().asFile).withCloseable { outer ->
+            def readJson = { String name ->
+                def entry = outer.getEntry(name)
+                if (!entry) throw new GradleException("Missing ${name} in LCCMTR distribution")
+                outer.getInputStream(entry).withCloseable { new groovy.json.JsonSlurper().parse(it) }
+            }
+            def metadata = readJson('fabric.mod.json')
+            metadata.mixins.each { mixin ->
+                def config = mixin instanceof String ? mixin : mixin.config
+                def refmap = readJson(config).refmap
+                if (!refmap || !readJson(refmap).mappings) {
+                    throw new GradleException("Missing or empty refmap for ${config}: ${refmap}")
+                }
+            }
+            if (!metadata.jars?.any { it.file == path } || outer.getEntry(path)?.size != core.length()
+                    || outer.stream().anyMatch { it.name.startsWith('org/mtr/core/') }) {
+                throw new GradleException('Invalid LCCMTR distribution: expected one nested MTR core and no duplicate core classes')
+            }
+        }
+    }
+}
+
+dependencies {
+    modImplementation files(mtr)
+    if (findProperty('mtrAddonsDir')) modRuntimeOnly fileTree(findProperty('mtrAddonsDir')) { include '*.jar' }
+    if (findProperty('yunbeiJar')) modRuntimeOnly files(findProperty('yunbeiJar'))
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+
+def dispatchNodeDir = layout.buildDirectory.dir('generated/dispatch-node')
+def dispatchNodeVersion = '24.24.0'
+def dispatchNodeArchive = "node-v${dispatchNodeVersion}-linux-x64.tar.xz"
+tasks.register('prepareDispatchLinuxNode') {
+    inputs.property 'nodeVersion', dispatchNodeVersion
+    outputs.dir dispatchNodeDir
+    doLast {
+        def directory = dispatchNodeDir.get().asFile
+        directory.mkdirs()
+        def archive = file("build/dispatch-node/${dispatchNodeArchive}")
+        if (!archive.isFile()) {
+            if (gradle.startParameter.offline) throw new GradleException("Prepare ${archive} before building offline")
+            archive.parentFile.mkdirs()
+            def connection = new URI("https://nodejs.org/dist/v${dispatchNodeVersion}/${dispatchNodeArchive}").toURL().openConnection()
+            connection.connectTimeout = 15000
+            connection.readTimeout = 30000
+            def temporary = new File(archive.parentFile, archive.name + '.part')
+            connection.inputStream.withCloseable { input -> temporary.withOutputStream { it << input } }
+            java.nio.file.Files.move(temporary.toPath(), archive.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        }
+        def digest = java.security.MessageDigest.getInstance('SHA-256')
+        archive.withInputStream { input ->
+            byte[] buffer = new byte[65536]
+            int count
+            while ((count = input.read(buffer)) != -1) digest.update(buffer, 0, count)
+        }
+        if (digest.digest().encodeHex().toString() != 'e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17') {
+            throw new GradleException("Invalid checksum for ${archive}")
+        }
+        def root = "node-v${dispatchNodeVersion}-linux-x64"
+        project.exec {
+            commandLine 'tar', '-xJf', archive.absolutePath, '-C', directory.absolutePath, '--strip-components=1', "${root}/bin/node", "${root}/LICENSE"
+        }
+    }
+}
+
+processResources {
+    dependsOn tasks.named('prepareDispatchLinuxNode')
+    // Keep descriptors and their optional local assets together, including in incremental builds.
+    def assets = file('src/main/resources/assets/lccmtr')
+    def fonts = ['regular', 'bold'].every { new File(assets, "font/misans_${it}.ttf").isFile() }
+    def sounds = new groovy.json.JsonSlurper().parse(new File(assets, 'sounds.json')).keySet().every {
+        new File(assets, "sounds/${it}.ogg").isFile()
+    }
+    inputs.property 'includeCabFonts', fonts
+    inputs.property 'includeCabSounds', sounds
+    if (!fonts) exclude 'assets/lccmtr/font/misans*'
+    if (!sounds) exclude 'assets/lccmtr/sounds.json', 'assets/lccmtr/sounds/*.ogg'
+
+    from('dispatch-web') {
+        include 'server.mjs', 'public/**'
+        into 'lccmtr-dispatch'
+    }
+    from(file(findProperty('windowsNodeDir') ?: 'build/dispatch-node/windows-x64')) {
+        include 'node.exe', 'LICENSE'
+        into 'lccmtr-dispatch/windows-x64'
+    }
+    from(dispatchNodeDir) {
+        include 'bin/node', 'LICENSE'
+        into 'lccmtr-dispatch/linux-x64'
+    }
+    from('LICENSE', 'THIRD_PARTY_NOTICES.md')
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+    withSourcesJar()
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+}
+
+tasks.register('releaseZip', Zip) {
+    dependsOn tasks.remapJar
+    archiveFileName = "LCCMTR-1.20.1Fabric-${project.version}-distribution.zip"
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    from(tasks.remapJar) { into 'mods' }
+    from('.') { include 'LICENSE', 'README.md', 'MTR调度与网站使用教程.md', 'THIRD_PARTY_NOTICES.md', 'dispatch-web/README.md' }
+}
+
+// Opt-in tests use a separate test mod and never enter the distributed jar.
+if (project.hasProperty('gameTests')) {
+    // Fabric can load the upstream simulation before our classes on a dev classpath.
+    // As in mtrCoreJar, keep only one copy of each patched class family for GameTests.
+    def mappedMtr = sourceSets.main.runtimeClasspath.filter { file ->
+        file.isFile() && file.name.endsWith('.jar') && new java.util.zip.ZipFile(file).withCloseable {
+            it.getEntry('org/mtr/core/data/Siding.class') != null
+        }
+    }
+    def testMtr = tasks.register('gameTestMtrJar', Zip) {
+        archiveFileName = 'test-mtr.jar'
+        destinationDirectory = layout.buildDirectory.dir('gametest-core')
+        from({ zipTree(mappedMtr.singleFile) }) {
+            exclude 'org/mtr/core/data/Vehicle.class', 'org/mtr/core/data/Vehicle$*.class',
+                    'org/mtr/core/data/Siding.class', 'org/mtr/core/data/Siding$*.class'
+        }
+    }
+    sourceSets {
+        gametest {
+            compileClasspath = files(sourceSets.main.output.classesDirs, sourceSets.main.output.resourcesDir, sourceSets.main.compileClasspath)
+            runtimeClasspath = files(output, sourceSets.main.output.classesDirs, sourceSets.main.output.resourcesDir, sourceSets.main.runtimeClasspath - mappedMtr, testMtr)
+        }
+    }
+    loom {
+        mods {
+            lccmtr_test { sourceSet sourceSets.gametest }
+        }
+        runs {
+            gameTest {
+                server()
+                name 'Lccmtr Game Tests'
+                source sourceSets.gametest
+                runDir 'build/gametest'
+                vmArg '-Dfabric-api.gametest'
+                vmArg '-Dlccmtr.dispatch.disable=true'
+                vmArg "-Dfabric-api.gametest.report-file=${project.layout.buildDirectory.file('gametest-results.xml').get().asFile}"
+            }
+        }
+    }
+    tasks.named('runGameTest') { dependsOn tasks.named('gametestClasses'), testMtr }
+    tasks.named('compileGametestJava') { dependsOn tasks.named('processResources') }
+}
+
+apply from: 'phone/android.gradle'

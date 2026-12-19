@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.lccmtr.cab">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:label="LCCMTR 驾驶台" android:icon="@drawable/icon" android:allowBackup="false"
+                 android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <activity android:name=".CabActivity" android:screenOrientation="sensorLandscape" android:exported="true"
+                  android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

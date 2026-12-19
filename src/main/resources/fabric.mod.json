@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "lccmtr",
+  "version": "${version}",
+  "license": "GPL-3.0-only",
+  "name": "LCCMTR",
+  "description": "内置 MTR 4.0.5 分支，提供列车驾驶、调车、轨道与电梯扩展、信号联控和网页调度。请勿另装 MTR。",
+  "icon": "assets/lccmtr/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "cn.lccmtr.Lccmtr"
+    ],
+    "client": [
+      "cn.lccmtr.client.LccmtrClient"
+    ]
+  },
+  "mixins": [
+    "lccmtr.mixins.json",
+    {
+      "config": "lccmtr.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": "*",
+    "mtr": "4.0.5"
+  },
+  "breaks": {
+    "lccuc": "<=0.13.34"
+  }
+}

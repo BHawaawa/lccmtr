@@ -1,0 +1,910 @@
+{
+  "description": "用于建议的 USB 桥接协议，不是游戏网络报文。frames 为人工构造的解密后 HUD。各用例独立，从 defaults 覆盖同名条件。serial 不含行尾；expected 是交给 CabLink.send 的操作，null 表示丢弃该操作，仍允许空轮询。换向与调车是扩展用例。",
+  "defaults": {
+    "issuedToken": 81,
+    "tokenAgeMs": 50,
+    "hudAgeMs": 50,
+    "aligned": true
+  },
+  "frames": {
+    "waiting": {
+      "waiting": true
+    },
+    "drive": {
+      "generation": 42,
+      "lock": "",
+      "status": "",
+      "reading": {
+        "speed": 35.6,
+        "meters": 420.5,
+        "power": 3,
+        "target": "东站",
+        "secondaryTarget": "",
+        "mode": "手动驾驶",
+        "routeName": "测试线",
+        "currentStation": "西站",
+        "nextStation": "东站",
+        "canControl": true,
+        "timestamp": 1234567890000
+      },
+      "limit": 80,
+      "doors": 0,
+      "side": 0,
+      "aspect": 1,
+      "stop": false,
+      "error": "",
+      "info": "",
+      "options": [],
+      "selected": 0,
+      "preview": [
+        {
+          "distance": 95,
+          "signal": 1,
+          "label": "",
+          "limit": 80,
+          "flags": 0
+        },
+        {
+          "distance": 240,
+          "signal": 2,
+          "label": "",
+          "limit": 60,
+          "flags": 2
+        },
+        {
+          "distance": 420.5,
+          "signal": 3,
+          "label": "东站",
+          "limit": 40,
+          "flags": 5
+        }
+      ],
+      "routePlan": {
+        "destination": "",
+        "junction": "",
+        "steps": [],
+        "choices": [],
+        "committed": false
+      }
+    },
+    "station": {
+      "generation": 42,
+      "lock": "",
+      "status": "",
+      "reading": {
+        "speed": 0,
+        "meters": 420.5,
+        "power": 0,
+        "target": "东站",
+        "secondaryTarget": "",
+        "mode": "手动驾驶",
+        "routeName": "测试线",
+        "currentStation": "西站",
+        "nextStation": "东站",
+        "canControl": true,
+        "timestamp": 1234567890000
+      },
+      "limit": 80,
+      "doors": 0,
+      "side": 0,
+      "aspect": 1,
+      "stop": false,
+      "error": "",
+      "info": "",
+      "options": [],
+      "selected": 0,
+      "preview": [
+        {
+          "distance": 95,
+          "signal": 1,
+          "label": "",
+          "limit": 80,
+          "flags": 0
+        },
+        {
+          "distance": 240,
+          "signal": 2,
+          "label": "",
+          "limit": 60,
+          "flags": 2
+        },
+        {
+          "distance": 420.5,
+          "signal": 3,
+          "label": "东站",
+          "limit": 40,
+          "flags": 5
+        }
+      ],
+      "routePlan": {
+        "destination": "",
+        "junction": "",
+        "steps": [],
+        "choices": [],
+        "committed": false
+      }
+    },
+    "leftOpen": {
+      "generation": 42,
+      "lock": "",
+      "status": "",
+      "reading": {
+        "speed": 0,
+        "meters": 420.5,
+        "power": 0,
+        "target": "东站",
+        "secondaryTarget": "",
+        "mode": "手动驾驶",
+        "routeName": "测试线",
+        "currentStation": "西站",
+        "nextStation": "东站",
+        "canControl": true,
+        "timestamp": 1234567890000
+      },
+      "limit": 80,
+      "doors": 100,
+      "side": 1,
+      "aspect": 1,
+      "stop": false,
+      "error": "",
+      "info": "",
+      "options": [],
+      "selected": 0,
+      "preview": [
+        {
+          "distance": 95,
+          "signal": 1,
+          "label": "",
+          "limit": 80,
+          "flags": 0
+        },
+        {
+          "distance": 240,
+          "signal": 2,
+          "label": "",
+          "limit": 60,
+          "flags": 2
+        },
+        {
+          "distance": 420.5,
+          "signal": 3,
+          "label": "东站",
+          "limit": 40,
+          "flags": 5
+        }
+      ],
+      "routePlan": {
+        "destination": "",
+        "junction": "",
+        "steps": [],
+        "choices": [],
+        "committed": false
+      }
+    },
+    "rightOpen": {
+      "generation": 42,
+      "lock": "",
+      "status": "",
+      "reading": {
+        "speed": 0,
+        "meters": 420.5,
+        "power": 0,
+        "target": "东站",
+        "secondaryTarget": "",
+        "mode": "手动驾驶",
+        "routeName": "测试线",
+        "currentStation": "西站",
+        "nextStation": "东站",
+        "canControl": true,
+        "timestamp": 1234567890000
+      },
+      "limit": 80,
+      "doors": 100,
+      "side": 2,
+      "aspect": 1,
+      "stop": false,
+      "error": "",
+      "info": "",
+      "options": [],
+      "selected": 0,
+      "preview": [
+        {
+          "distance": 95,
+          "signal": 1,
+          "label": "",
+          "limit": 80,
+          "flags": 0
+        },
+        {
+          "distance": 240,
+          "signal": 2,
+          "label": "",
+          "limit": 60,
+          "flags": 2
+        },
+        {
+          "distance": 420.5,
+          "signal": 3,
+          "label": "东站",
+          "limit": 40,
+          "flags": 5
+        }
+      ],
+      "routePlan": {
+        "destination": "",
+        "junction": "",
+        "steps": [],
+        "choices": [],
+        "committed": false
+      }
+    },
+    "menu": {
+      "generation": 43,
+      "lock": "请返回游戏驾驶画面",
+      "status": "",
+      "reading": {
+        "speed": 35.6,
+        "meters": 420.5,
+        "power": 3,
+        "target": "东站",
+        "secondaryTarget": "",
+        "mode": "手动驾驶",
+        "routeName": "测试线",
+        "currentStation": "西站",
+        "nextStation": "东站",
+        "canControl": true,
+        "timestamp": 1234567890000
+      },
+      "limit": 80,
+      "doors": 0,
+      "side": 0,
+      "aspect": 1,
+      "stop": false,
+      "error": "",
+      "info": "",
+      "options": [],
+      "selected": 0,
+      "preview": [
+        {
+          "distance": 95,
+          "signal": 1,
+          "label": "",
+          "limit": 80,
+          "flags": 0
+        },
+        {
+          "distance": 240,
+          "signal": 2,
+          "label": "",
+          "limit": 60,
+          "flags": 2
+        },
+        {
+          "distance": 420.5,
+          "signal": 3,
+          "label": "东站",
+          "limit": 40,
+          "flags": 5
+        }
+      ],
+      "routePlan": {
+        "destination": "",
+        "junction": "",
+        "steps": [],
+        "choices": [],
+        "committed": false
+      }
+    },
+    "readOnly": {
+      "generation": 43,
+      "lock": "当前列车仅可查看仪表",
+      "status": "",
+      "reading": {
+        "speed": 35.6,
+        "meters": 420.5,
+        "power": 3,
+        "target": "东站",
+        "secondaryTarget": "",
+        "mode": "手动驾驶",
+        "routeName": "测试线",
+        "currentStation": "西站",
+        "nextStation": "东站",
+        "canControl": false,
+        "timestamp": 1234567890000
+      },
+      "limit": 80,
+      "doors": 0,
+      "side": 0,
+      "aspect": 1,
+      "stop": false,
+      "error": "",
+      "info": "",
+      "options": [],
+      "selected": 0,
+      "preview": [
+        {
+          "distance": 95,
+          "signal": 1,
+          "label": "",
+          "limit": 80,
+          "flags": 0
+        },
+        {
+          "distance": 240,
+          "signal": 2,
+          "label": "",
+          "limit": 60,
+          "flags": 2
+        },
+        {
+          "distance": 420.5,
+          "signal": 3,
+          "label": "东站",
+          "limit": 40,
+          "flags": 5
+        }
+      ],
+      "routePlan": {
+        "destination": "",
+        "junction": "",
+        "steps": [],
+        "choices": [],
+        "committed": false
+      }
+    },
+    "missing": {
+      "generation": 43,
+      "lock": "请持驾驶钥匙进入允许手动驾驶的列车",
+      "status": "",
+      "limit": 80,
+      "doors": 0,
+      "side": 0,
+      "aspect": 1,
+      "stop": false,
+      "error": "",
+      "info": "",
+      "options": [],
+      "selected": 0,
+      "preview": [
+        {
+          "distance": 95,
+          "signal": 1,
+          "label": "",
+          "limit": 80,
+          "flags": 0
+        },
+        {
+          "distance": 240,
+          "signal": 2,
+          "label": "",
+          "limit": 60,
+          "flags": 2
+        },
+        {
+          "distance": 420.5,
+          "signal": 3,
+          "label": "东站",
+          "limit": 40,
+          "flags": 5
+        }
+      ],
+      "routePlan": {
+        "destination": "",
+        "junction": "",
+        "steps": [],
+        "choices": [],
+        "committed": false
+      }
+    },
+    "ato": {
+      "generation": 44,
+      "lock": "",
+      "status": "",
+      "reading": {
+        "speed": 35.6,
+        "meters": 420.5,
+        "power": 3,
+        "target": "东站",
+        "secondaryTarget": "",
+        "mode": "ATO运行",
+        "routeName": "测试线",
+        "currentStation": "西站",
+        "nextStation": "东站",
+        "canControl": true,
+        "timestamp": 1234567890000
+      },
+      "limit": 80,
+      "doors": 0,
+      "side": 0,
+      "aspect": 1,
+      "stop": false,
+      "error": "",
+      "info": "",
+      "options": [],
+      "selected": 0,
+      "preview": [
+        {
+          "distance": 95,
+          "signal": 1,
+          "label": "",
+          "limit": 80,
+          "flags": 0
+        },
+        {
+          "distance": 240,
+          "signal": 2,
+          "label": "",
+          "limit": 60,
+          "flags": 2
+        },
+        {
+          "distance": 420.5,
+          "signal": 3,
+          "label": "东站",
+          "limit": 40,
+          "flags": 5
+        }
+      ],
+      "routePlan": {
+        "destination": "",
+        "junction": "",
+        "steps": [],
+        "choices": [],
+        "committed": false
+      }
+    },
+    "frozen": {
+      "generation": 45,
+      "lock": "",
+      "status": "",
+      "reading": {
+        "speed": 0,
+        "meters": 420.5,
+        "power": 0,
+        "target": "东站",
+        "secondaryTarget": "",
+        "mode": "调车冻结",
+        "routeName": "测试线",
+        "currentStation": "西站",
+        "nextStation": "东站",
+        "canControl": true,
+        "timestamp": 1234567890000
+      },
+      "limit": 80,
+      "doors": 0,
+      "side": 0,
+      "aspect": 1,
+      "stop": false,
+      "error": "",
+      "info": "",
+      "options": [],
+      "selected": 0,
+      "preview": [
+        {
+          "distance": 95,
+          "signal": 1,
+          "label": "",
+          "limit": 80,
+          "flags": 0
+        },
+        {
+          "distance": 240,
+          "signal": 2,
+          "label": "",
+          "limit": 60,
+          "flags": 2
+        },
+        {
+          "distance": 420.5,
+          "signal": 3,
+          "label": "东站",
+          "limit": 40,
+          "flags": 5
+        }
+      ],
+      "routePlan": {
+        "destination": "",
+        "junction": "",
+        "steps": [],
+        "choices": [],
+        "committed": false
+      }
+    },
+    "shunt": {
+      "generation": 46,
+      "lock": "",
+      "status": "",
+      "reading": {
+        "speed": 0,
+        "meters": 420.5,
+        "power": 0,
+        "target": "东站",
+        "secondaryTarget": "",
+        "mode": "手动调车",
+        "routeName": "测试线",
+        "currentStation": "西站",
+        "nextStation": "东站",
+        "canControl": true,
+        "timestamp": 1234567890000
+      },
+      "limit": 80,
+      "doors": 0,
+      "side": 0,
+      "aspect": 1,
+      "stop": false,
+      "error": "",
+      "info": "",
+      "options": [
+        {
+          "destination": "J|A",
+          "angle": -20,
+          "speed": 30,
+          "remaining": 50,
+          "signal": 0
+        },
+        {
+          "destination": "J|B",
+          "angle": 0,
+          "speed": 40,
+          "remaining": 50,
+          "signal": 2
+        }
+      ],
+      "selected": 1,
+      "preview": [
+        {
+          "distance": 95,
+          "signal": 1,
+          "label": "",
+          "limit": 80,
+          "flags": 0
+        },
+        {
+          "distance": 240,
+          "signal": 2,
+          "label": "",
+          "limit": 60,
+          "flags": 2
+        },
+        {
+          "distance": 420.5,
+          "signal": 3,
+          "label": "东站",
+          "limit": 40,
+          "flags": 5
+        }
+      ],
+      "routePlan": {
+        "destination": "",
+        "junction": "",
+        "steps": [],
+        "choices": [],
+        "committed": false
+      }
+    },
+    "fault": {
+      "generation": 47,
+      "lock": "信号数据异常",
+      "status": "",
+      "reading": {
+        "speed": 35.6,
+        "meters": 420.5,
+        "power": 3,
+        "target": "东站",
+        "secondaryTarget": "",
+        "mode": "手动驾驶",
+        "routeName": "测试线",
+        "currentStation": "西站",
+        "nextStation": "东站",
+        "canControl": true,
+        "timestamp": 1234567890000
+      },
+      "limit": 80,
+      "doors": 0,
+      "side": 0,
+      "aspect": 1,
+      "stop": false,
+      "error": "信号数据异常",
+      "info": "",
+      "options": [],
+      "selected": 0,
+      "preview": [
+        {
+          "distance": 95,
+          "signal": 1,
+          "label": "",
+          "limit": 80,
+          "flags": 0
+        },
+        {
+          "distance": 240,
+          "signal": 2,
+          "label": "",
+          "limit": 60,
+          "flags": 2
+        },
+        {
+          "distance": 420.5,
+          "signal": 3,
+          "label": "东站",
+          "limit": 40,
+          "flags": 5
+        }
+      ],
+      "routePlan": {
+        "destination": "",
+        "junction": "",
+        "steps": [],
+        "choices": [],
+        "committed": false
+      }
+    },
+    "changed": {
+      "generation": 48,
+      "lock": "",
+      "status": "",
+      "reading": {
+        "speed": 0,
+        "meters": 420.5,
+        "power": 0,
+        "target": "东站",
+        "secondaryTarget": "",
+        "mode": "手动驾驶",
+        "routeName": "测试线",
+        "currentStation": "西站",
+        "nextStation": "东站",
+        "canControl": true,
+        "timestamp": 1234567890000
+      },
+      "limit": 80,
+      "doors": 0,
+      "side": 0,
+      "aspect": 1,
+      "stop": false,
+      "error": "",
+      "info": "",
+      "options": [],
+      "selected": 0,
+      "preview": [
+        {
+          "distance": 95,
+          "signal": 1,
+          "label": "",
+          "limit": 80,
+          "flags": 0
+        },
+        {
+          "distance": 240,
+          "signal": 2,
+          "label": "",
+          "limit": 60,
+          "flags": 2
+        },
+        {
+          "distance": 420.5,
+          "signal": 3,
+          "label": "东站",
+          "limit": 40,
+          "flags": 5
+        }
+      ],
+      "routePlan": {
+        "destination": "",
+        "junction": "",
+        "steps": [],
+        "choices": [],
+        "committed": false
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "配对等待，不发操作",
+      "frame": "waiting",
+      "serial": "E,81,42,NOTCH,4",
+      "expected": null
+    },
+    {
+      "name": "心跳绝不是手柄操作",
+      "frame": "drive",
+      "serial": "H,81,42,3",
+      "expected": null
+    },
+    {
+      "name": "正常加一档，发送绝对档",
+      "frame": "drive",
+      "serial": "E,81,42,NOTCH,4",
+      "expected": "42:notch:4"
+    },
+    {
+      "name": "P9",
+      "frame": "drive",
+      "serial": "E,81,42,NOTCH,9",
+      "expected": "42:notch:9"
+    },
+    {
+      "name": "N",
+      "frame": "drive",
+      "serial": "E,81,42,NOTCH,0",
+      "expected": "42:notch:0"
+    },
+    {
+      "name": "B7",
+      "frame": "drive",
+      "serial": "E,81,42,NOTCH,-7",
+      "expected": "42:notch:-7"
+    },
+    {
+      "name": "未对齐时独立 EB 仍可用",
+      "frame": "drive",
+      "serial": "E,81,42,EB,1",
+      "expected": "42:notch:-8",
+      "aligned": false
+    },
+    {
+      "name": "不允许正向越界",
+      "frame": "drive",
+      "serial": "E,81,42,NOTCH,10",
+      "expected": null
+    },
+    {
+      "name": "不允许负向越界",
+      "frame": "drive",
+      "serial": "E,81,42,NOTCH,-9",
+      "expected": null
+    },
+    {
+      "name": "重连后手柄未对齐",
+      "frame": "station",
+      "serial": "E,81,42,NOTCH,9",
+      "expected": null,
+      "aligned": false
+    },
+    {
+      "name": "行驶中不开门",
+      "frame": "drive",
+      "serial": "E,81,42,LEFT,1",
+      "expected": null
+    },
+    {
+      "name": "停车开左门",
+      "frame": "station",
+      "serial": "E,81,42,LEFT,1",
+      "expected": "42:open:1"
+    },
+    {
+      "name": "停车开右门",
+      "frame": "station",
+      "serial": "E,81,42,RIGHT,1",
+      "expected": "42:open:2"
+    },
+    {
+      "name": "同侧关门",
+      "frame": "leftOpen",
+      "serial": "E,81,42,LEFT,1",
+      "expected": "42:close:1"
+    },
+    {
+      "name": "不从右侧关闭左门",
+      "frame": "leftOpen",
+      "serial": "E,81,42,RIGHT,1",
+      "expected": null
+    },
+    {
+      "name": "门开禁止牵引",
+      "frame": "rightOpen",
+      "serial": "E,81,42,NOTCH,1",
+      "expected": null
+    },
+    {
+      "name": "门开允许制动",
+      "frame": "rightOpen",
+      "serial": "E,81,42,NOTCH,-2",
+      "expected": "42:notch:-2"
+    },
+    {
+      "name": "手动运行接通 ATO",
+      "frame": "drive",
+      "serial": "E,81,42,ATO,1",
+      "expected": "42:ato:0"
+    },
+    {
+      "name": "未起步不接通 ATO",
+      "frame": "station",
+      "serial": "E,81,42,ATO,1",
+      "expected": null
+    },
+    {
+      "name": "ATO 不因普通手柄变化退出",
+      "frame": "ato",
+      "serial": "E,81,44,NOTCH,0",
+      "expected": null
+    },
+    {
+      "name": "ATO 下独立 EB",
+      "frame": "ato",
+      "serial": "E,81,44,EB,1",
+      "expected": "44:notch:-8"
+    },
+    {
+      "name": "冻结时不发手柄",
+      "frame": "frozen",
+      "serial": "E,81,45,NOTCH,2",
+      "expected": null
+    },
+    {
+      "name": "冻结时允许恢复",
+      "frame": "frozen",
+      "serial": "E,81,45,SHUNT,1",
+      "expected": "45:shunt:0"
+    },
+    {
+      "name": "停车调车换向",
+      "frame": "shunt",
+      "serial": "E,81,46,REVERSE,1",
+      "expected": "46:reverse:0"
+    },
+    {
+      "name": "退出调车",
+      "frame": "shunt",
+      "serial": "E,81,46,LINE,1",
+      "expected": "46:line:0"
+    },
+    {
+      "name": "不可控：menu",
+      "frame": "menu",
+      "serial": "E,81,43,NOTCH,5",
+      "expected": null
+    },
+    {
+      "name": "不可控：readOnly",
+      "frame": "readOnly",
+      "serial": "E,81,43,NOTCH,5",
+      "expected": null
+    },
+    {
+      "name": "不可控：missing",
+      "frame": "missing",
+      "serial": "E,81,43,NOTCH,5",
+      "expected": null
+    },
+    {
+      "name": "不可控：fault",
+      "frame": "fault",
+      "serial": "E,81,47,NOTCH,5",
+      "expected": null
+    },
+    {
+      "name": "拒绝上一代事件",
+      "frame": "changed",
+      "serial": "E,81,42,NOTCH,9",
+      "expected": null
+    },
+    {
+      "name": "拒绝未签发 token",
+      "frame": "drive",
+      "serial": "E,80,42,NOTCH,9",
+      "expected": null
+    },
+    {
+      "name": "拒绝已过期 token",
+      "frame": "drive",
+      "serial": "E,81,42,NOTCH,9",
+      "expected": null,
+      "tokenAgeMs": 450
+    },
+    {
+      "name": "HUD 超时",
+      "frame": "drive",
+      "serial": "E,81,42,NOTCH,9",
+      "expected": null,
+      "hudAgeMs": 1200
+    },
+    {
+      "name": "不接受串口透传原始命令",
+      "frame": "drive",
+      "serial": "42:notch:9",
+      "expected": null
+    }
+  ]
+}

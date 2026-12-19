@@ -1,0 +1,40 @@
+.gradle/
+build/
+run/
+run-server/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+node_modules/
+dispatch-web/data/
+
+# Local analysis and reference material
+cab-build.log
+tmp_*
+ymtr.zip
+ymtr-upstream/
+.local-deps/
+*.log
+*.hprof
+__pycache__/
+*.pyc
+
+# Local credentials, signing material and runtime data
+.env
+.env.*
+!.env.example
+local.properties
+site.properties
+bootstrap-password.txt
+*.sqlite*
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+
+# Optional assets without redistribution terms in this repository
+/src/main/resources/assets/lccmtr/sounds/*.ogg
+/src/main/resources/assets/lccmtr/font/misans_*.ttf
+*.wav

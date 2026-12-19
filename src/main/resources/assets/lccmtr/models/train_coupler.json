@@ -1,0 +1,161 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench via BlockbenchMCP",
+	"textures": {"steel": "lccmtr:coupler_steel"},
+	"elements": [
+		{
+			"name": "FrontFlange",
+			"from": [-8, -7, -7],
+			"to": [-4, 7, 7],
+			"color": 7,
+			"faces": {
+				"north": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"east": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"south": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"west": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"up": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"down": {"uv": [0, 0, 1, 1], "texture": "#steel"}
+			}
+		},
+		{
+			"name": "RearFlange",
+			"from": [4, -7, -7],
+			"to": [8, 7, 7],
+			"color": 2,
+			"faces": {
+				"north": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"east": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"south": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"west": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"up": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"down": {"uv": [0, 0, 1, 1], "texture": "#steel"}
+			}
+		},
+		{
+			"name": "TelescopicSleeve",
+			"from": [-4, -4, -4],
+			"to": [4, 4, 4],
+			"color": 6,
+			"faces": {
+				"north": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"east": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"south": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"west": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"up": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"down": {"uv": [0, 0, 1, 1], "texture": "#steel"}
+			}
+		},
+		{
+			"name": "Drawbar",
+			"from": [-12, -2, -2],
+			"to": [12, 2, 2],
+			"color": 5,
+			"faces": {
+				"north": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"east": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"south": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"west": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"up": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"down": {"uv": [0, 0, 1, 1], "texture": "#steel"}
+			}
+		},
+		{
+			"name": "TopGuide",
+			"from": [-4, 4, -2],
+			"to": [4, 6, 2],
+			"color": 9,
+			"faces": {
+				"north": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"east": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"south": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"west": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"up": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"down": {"uv": [0, 0, 1, 1], "texture": "#steel"}
+			}
+		},
+		{
+			"name": "BottomGuide",
+			"from": [-4, -6, -2],
+			"to": [4, -4, 2],
+			"color": 1,
+			"faces": {
+				"north": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"east": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"south": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"west": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"up": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"down": {"uv": [0, 0, 1, 1], "texture": "#steel"}
+			}
+		},
+		{
+			"name": "LeftGuide",
+			"from": [-4, -2, 4],
+			"to": [4, 2, 6],
+			"color": 4,
+			"faces": {
+				"north": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"east": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"south": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"west": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"up": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"down": {"uv": [0, 0, 1, 1], "texture": "#steel"}
+			}
+		},
+		{
+			"name": "RightGuide",
+			"from": [-4, -2, -6],
+			"to": [4, 2, -4],
+			"color": 6,
+			"faces": {
+				"north": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"east": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"south": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"west": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"up": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"down": {"uv": [0, 0, 1, 1], "texture": "#steel"}
+			}
+		},
+		{
+			"name": "HoseTop",
+			"from": [-2, 6, 2],
+			"to": [2, 8, 4],
+			"color": 9,
+			"faces": {
+				"north": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"east": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"south": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"west": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"up": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"down": {"uv": [0, 0, 1, 1], "texture": "#steel"}
+			}
+		},
+		{
+			"name": "HoseBottom",
+			"from": [-2, -8, -4],
+			"to": [2, -6, -2],
+			"color": 2,
+			"faces": {
+				"north": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"east": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"south": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"west": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"up": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"down": {"uv": [0, 0, 1, 1], "texture": "#steel"}
+			}
+		},
+		{
+			"name": "ElectricalBox",
+			"from": [-2, -3, 6],
+			"to": [2, 3, 8],
+			"color": 4,
+			"faces": {
+				"north": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"east": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"south": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"west": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"up": {"uv": [0, 0, 1, 1], "texture": "#steel"},
+				"down": {"uv": [0, 0, 1, 1], "texture": "#steel"}
+			}
+		}
+	]
+}

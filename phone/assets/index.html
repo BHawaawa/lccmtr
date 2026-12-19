@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; style-src 'self' 'unsafe-inline'">
+<title>LCCMTR 驾驶台</title>
+<link rel="stylesheet" href="cab.css">
+<script defer src="cab.js"></script>
+</head>
+<body>
+<main id="connect">
+  <section class="intro">
+    <canvas id="standby" width="1111" height="175"></canvas>
+    <h1>列车驾驶台</h1>
+    <p class="brand">LCCMTR　<span id="version"></span></p>
+    <p id="message">电脑进入游戏世界后，请将手机与电脑连接到同一 Wi-Fi。</p>
+  </section>
+  <section id="browse">
+    <h2>附近的游戏客户端</h2>
+    <div id="hosts"></div>
+    <form id="manual"><input id="address" placeholder="电脑局域网 IPv4" inputmode="decimal" maxlength="15" autocomplete="off"><button>连接</button></form>
+  </section>
+  <section id="pair" hidden>
+    <h2 id="peer"></h2>
+    <p id="pairHint" hidden>请在 45 秒内将以下命令输入游戏聊天框：</p>
+    <strong id="code"></strong>
+    <button id="cancel">取消连接</button>
+  </section>
+</main>
+<main id="cab" hidden>
+  <section id="instruments">
+    <canvas id="signal" width="1111" height="175"></canvas>
+    <button id="ahead" aria-controls="preview" aria-label="查看前方信号详情">
+      <span>前方信号</span><b id="nearest"></b><span id="signalDistance"></span><span class="chevron"></span>
+    </button>
+    <canvas id="hud" width="1104" height="608"></canvas>
+    <div class="row"><button id="left" class="door" data-control>左门</button><button id="right" class="door" data-control>右门</button></div>
+  </section>
+  <section id="routes">
+    <header><b id="mode">已连接</b><button id="drop">断开</button></header>
+    <div id="routePanel">
+      <nav id="tabs" aria-label="驾驶信息">
+        <button aria-controls="choices">进路<span id="count"></span></button>
+        <button aria-controls="planning">预选</button>
+        <button aria-controls="preview">信号</button>
+        <button aria-controls="train">列车</button>
+      </nav>
+      <div id="choices" class="page" hidden>
+        <div class="summary"><span id="junction"></span><span id="selection"></span></div>
+        <div id="branches"></div>
+      </div>
+      <div id="planning" class="page" hidden>
+        <section id="planPanel" aria-label="预选多道岔进路">
+          <header><b>预选进路</b><span id="planState"></span></header>
+          <div id="planSteps"></div>
+          <div class="planTitle">下一组可预选道岔</div>
+          <div id="planChoices"></div>
+          <div class="row planEdit"><input id="destination" maxlength="120" placeholder="最终目的地（可选）" autocomplete="off"><button id="setDestination">设定</button></div>
+          <div class="row planActions"><button id="planAdd">加入道岔</button><button id="planUndo">撤销</button><button id="planClear">清空</button><button id="planConfirm">确认进路</button></div>
+        </section>
+      </div>
+      <div id="preview" class="page" hidden>
+        <div class="summary"><span>当前路径</span><span>限速 km/h</span></div>
+        <div id="timeline"></div>
+      </div>
+      <div id="train" class="page" hidden></div>
+    </div>
+    <div class="row"><button id="shunt" data-control>调车</button><button id="reverse" data-control>换向</button><button id="line" data-control>回线路</button></div>
+    <div class="row"><button id="confirm" data-control>确认进路</button><button id="ato" data-control>ATO 运行</button></div>
+  </section>
+  <section id="lever">
+    <header><b>联合手柄</b><strong id="notch">N</strong></header>
+    <div id="track" role="slider" aria-label="联合动力手柄" aria-valuemin="-8" aria-valuemax="9">
+      <div id="rail"></div><div id="marks"></div><div id="grip"></div>
+    </div>
+    <div class="row"><button id="neutral" data-control>空挡</button><button id="eb" data-control>EB</button></div>
+  </section>
+  <div id="notice" hidden></div>
+</main>
+</body></html>

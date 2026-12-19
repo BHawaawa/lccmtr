@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>账号管理 · MTR 调度台</title>
+  <link rel="stylesheet" href="/map.css">
+  <script defer src="/auth.js"></script>
+</head>
+<body class="auth-page" data-page="accounts">
+  <header><h1>MTR <span>调度台</span></h1><a href="/">返回地图</a></header>
+  <main class="auth-content">
+    <h2>账号管理</h2>
+    <form id="create-account" method="post">
+  <h2>创建账号</h2>
+  <label>账号 <input name="username" minlength="3" maxlength="32" autocomplete="off" required></label>
+  <label>初始密码 <input name="password" type="password" minlength="12" autocomplete="new-password" required></label>
+  <label>角色 <select name="role"><option value="viewer">只读</option><option value="admin">管理员</option></select></label>
+  <button type="submit">创建账号</button>
+</form>
+<section aria-labelledby="account-list-title">
+  <h2 id="account-list-title">现有账号</h2>
+  <div id="account-list"></div>
+</section>
+    <output id="auth-status" aria-live="polite"></output>
+  </main>
+</body>
+</html>

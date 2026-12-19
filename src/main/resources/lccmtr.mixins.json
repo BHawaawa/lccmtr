@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "cn.lccmtr.mixin",
+  "refmap": "lccmtr-refmap.json",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "cn.lccmtr.mixin.MtrMixinPlugin",
+  "mixins": [
+    "LegacyWandMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

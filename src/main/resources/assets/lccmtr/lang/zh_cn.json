@@ -1,0 +1,20 @@
+{
+  "item.lccmtr.yunbei_link_wand": "信号联控棒",
+  "message.lccmtr.link.missing": "需要云北城建和 MTR 4.0.5",
+  "message.lccmtr.link.bind": "请先按住 Shift 右键云北城建红绿灯",
+  "message.lccmtr.link.not_grouped": "请先用云北城建连接工具将红绿灯连接成相位组",
+  "message.lccmtr.link.bound": "已绑定该红绿灯状态，请依次右键两个轨道节点",
+  "message.lccmtr.link.node": "请右键 MTR 轨道节点",
+  "message.lccmtr.link.invalid": "红绿灯已拆除或未加载",
+  "message.lccmtr.link.first": "已选第一个节点，请右键与其直接相连的节点",
+  "message.lccmtr.link.disconnected": "未找到直接连接两节点的轨道，请重新选择",
+  "message.lccmtr.link.removed": "已解除该红绿灯对本区间的联控",
+  "message.lccmtr.link.added": "本区间已加入信号联控，红灯时区间外停车，绿灯时放行",
+  "key.categories.lccmtr.mtr": "LCCMTR",
+  "key.lccmtr.driving_graph": "显示或隐藏速度与牵引力曲线",
+  "key.lccmtr.mtr_shunt": "打开列车驾驶控制面板",
+  "key.lccmtr.shunt_reverse": "调车换向",
+  "key.lccmtr.driver_panel": "列车驾驶控制面板",
+  "key.lccmtr.shunt_confirm": "确认前方进路",
+  "key.lccmtr.shunt_next_route": "切换前方进路"
+}

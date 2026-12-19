@@ -1,0 +1,127 @@
+{
+  "atp_control_speed": {
+    "sounds": [
+      "lccmtr:atp_control_speed"
+    ]
+  },
+  "atp_overspeed": {
+    "sounds": [
+      "lccmtr:atp_overspeed"
+    ]
+  },
+  "atp_decelerate": {
+    "sounds": [
+      "lccmtr:atp_decelerate"
+    ]
+  },
+  "atp_brake_complete": {
+    "sounds": [
+      "lccmtr:atp_brake_complete"
+    ]
+  },
+  "atp_release_allowed": {
+    "sounds": [
+      "lccmtr:atp_release_allowed"
+    ]
+  },
+  "atp_target_speed_changed": {
+    "sounds": [
+      "lccmtr:atp_target_speed_changed"
+    ]
+  },
+  "atp_text_info": {
+    "sounds": [
+      "lccmtr:atp_text_info"
+    ]
+  },
+  "atp_level_change": {
+    "sounds": [
+      "lccmtr:atp_level_change"
+    ]
+  },
+  "atp_left_platform": {
+    "sounds": [
+      "lccmtr:atp_left_platform"
+    ]
+  },
+  "atp_right_platform": {
+    "sounds": [
+      "lccmtr:atp_right_platform"
+    ]
+  },
+  "atp_stop_attention": {
+    "sounds": [
+      "lccmtr:atp_stop_attention"
+    ]
+  },
+  "atp_guidance_confirm": {
+    "sounds": [
+      "lccmtr:atp_guidance_confirm"
+    ]
+  },
+  "lkj_green": {
+    "sounds": [
+      "lccmtr:lkj_green"
+    ]
+  },
+  "lkj_green_yellow": {
+    "sounds": [
+      "lccmtr:lkj_green_yellow"
+    ]
+  },
+  "lkj_yellow": {
+    "sounds": [
+      "lccmtr:lkj_yellow"
+    ]
+  },
+  "lkj_yellow2": {
+    "sounds": [
+      "lccmtr:lkj_yellow2"
+    ]
+  },
+  "lkj_double_yellow": {
+    "sounds": [
+      "lccmtr:lkj_double_yellow"
+    ]
+  },
+  "lkj_red_yellow": {
+    "sounds": [
+      "lccmtr:lkj_red_yellow"
+    ]
+  },
+  "lkj_red": {
+    "sounds": [
+      "lccmtr:lkj_red"
+    ]
+  },
+  "lkj_white": {
+    "sounds": [
+      "lccmtr:lkj_white"
+    ]
+  },
+  "lkj_monitor": {
+    "sounds": [
+      "lccmtr:lkj_monitor"
+    ]
+  },
+  "lkj_slow": {
+    "sounds": [
+      "lccmtr:lkj_slow"
+    ]
+  },
+  "lkj_vigilance": {
+    "sounds": [
+      "lccmtr:lkj_vigilance"
+    ]
+  },
+  "lkj_service": {
+    "sounds": [
+      "lccmtr:lkj_service"
+    ]
+  },
+  "lkj_emergency": {
+    "sounds": [
+      "lccmtr:lkj_emergency"
+    ]
+  }
+}
